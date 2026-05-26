@@ -1,375 +1,252 @@
 import { useState } from "react";
 
+type WeatherData = {
+  city: string;
+  country: string;
+  temperature: string;
+  condition: string;
+  humidity: string;
+  wind: string;
+  icon: string;
+};
+
 function App() {
-  const [page, setPage] = useState("home");
+  const [city, setCity] = useState("");
+  const [weather, setWeather] = useState<WeatherData | null>(null);
+
+  const getWeather = () => {
+    if (city.trim() === "") {
+      alert("Please enter city name");
+      return;
+    }
+
+    if (city.toLowerCase() === "hyderabad") {
+      setWeather({
+        city: "Hyderabad",
+        country: "India",
+        temperature: "34°C",
+        condition: "Sunny",
+        humidity: "60%",
+        wind: "12 km/h",
+        icon: "☀️",
+      });
+    } else if (city.toLowerCase() === "london") {
+      setWeather({
+        city: "London",
+        country: "United Kingdom",
+        temperature: "14°C",
+        condition: "Rainy",
+        humidity: "75%",
+        wind: "20 km/h",
+        icon: "🌧️",
+      });
+    } else if (city.toLowerCase() === "new york") {
+      setWeather({
+        city: "New York",
+        country: "USA",
+        temperature: "20°C",
+        condition: "Cloudy",
+        humidity: "55%",
+        wind: "15 km/h",
+        icon: "☁️",
+      });
+    } else {
+      setWeather({
+        city: city,
+        country: "Unknown",
+        temperature: "30°C",
+        condition: "Clear Sky",
+        humidity: "50%",
+        wind: "10 km/h",
+        icon: "🌤️",
+      });
+    }
+  };
 
   return (
     <div
       style={{
-        fontFamily: "Arial",
-        backgroundColor: "#f1f5f9",
         minHeight: "100vh",
+        background:
+          "linear-gradient(135deg, #1e3c72, #2a5298)",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
         padding: "20px",
+        fontFamily: "Arial",
       }}
     >
-      {/* Navbar */}
+      {/* Main Card */}
       <div
         style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          backgroundColor: "white",
-          padding: "20px",
-          borderRadius: "10px",
+          width: "420px",
+          background: "rgba(255,255,255,0.15)",
+          backdropFilter: "blur(15px)",
+          borderRadius: "25px",
+          padding: "35px",
+          boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
+          color: "white",
         }}
       >
-        <h2>Mounika Portfolio</h2>
-
-        <div style={{ display: "flex", gap: "15px" }}>
-          <button onClick={() => setPage("home")}>
-            Home
-          </button>
-
-          <button onClick={() => setPage("about")}>
-            About
-          </button>
-
-          <button onClick={() => setPage("projects")}>
-            Projects
-          </button>
-
-          <button onClick={() => setPage("contact")}>
-            Contact
-          </button>
-        </div>
-      </div>
-
-      {/* HOME PAGE */}
-      {page === "home" && (
-        <div
+        {/* App Title */}
+        <h1
           style={{
-            backgroundColor: "white",
-            marginTop: "30px",
-            padding: "40px",
-            borderRadius: "10px",
+            textAlign: "center",
+            marginBottom: "30px",
+            fontSize: "40px",
           }}
         >
-          <h1
-            style={{
-              fontSize: "50px",
-              color: "blue",
-            }}
-          >
-            Hi, I'm Mounika
-          </h1>
+          Weather App
+        </h1>
 
-          <h2>Frontend Developer</h2>
-
-          <p
-            style={{
-              marginTop: "20px",
-              fontSize: "20px",
-              lineHeight: "35px",
-            }}
-          >
-            Welcome to my portfolio website.
-            I am learning frontend development
-            using HTML, CSS, React, and TypeScript.
-            I enjoy creating beautiful websites
-            and beginner projects.
-          </p>
-
-          {/* Buttons */}
-          <div style={{ marginTop: "25px" }}>
-            <button
-              style={{
-                padding: "12px 25px",
-                backgroundColor: "blue",
-                color: "white",
-                border: "none",
-                borderRadius: "5px",
-                cursor: "pointer",
-              }}
-            >
-              Download Resume
-            </button>
-
-            <button
-              onClick={() => setPage("contact")}
-              style={{
-                marginLeft: "15px",
-                padding: "12px 25px",
-                backgroundColor: "green",
-                color: "white",
-                border: "none",
-                borderRadius: "5px",
-                cursor: "pointer",
-              }}
-            >
-              Contact Me
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* ABOUT PAGE */}
-      {page === "about" && (
+        {/* Search Box */}
         <div
           style={{
-            backgroundColor: "white",
-            marginTop: "30px",
-            padding: "40px",
-            borderRadius: "10px",
+            display: "flex",
+            gap: "10px",
           }}
         >
-          <h1>About Me</h1>
-
-          <p
-            style={{
-              marginTop: "20px",
-              fontSize: "18px",
-              lineHeight: "35px",
-            }}
-          >
-            My name is Mounika.
-            I am a beginner frontend developer.
-            I am currently learning React and
-            TypeScript to build modern websites.
-            My goal is to become a full stack
-            developer in the future.
-          </p>
-
-          <h2 style={{ marginTop: "30px" }}>
-            Education
-          </h2>
-
-          <ul
-            style={{
-              marginTop: "15px",
-              lineHeight: "35px",
-              fontSize: "18px",
-            }}
-          >
-            <li>BSc Computer Science</li>
-            <li>Learning React Development</li>
-            <li>Practicing Frontend Projects</li>
-          </ul>
-
-          <h2 style={{ marginTop: "30px" }}>
-            Skills
-          </h2>
-
-          <div
-            style={{
-              display: "flex",
-              gap: "15px",
-              marginTop: "20px",
-              flexWrap: "wrap",
-            }}
-          >
-            <div
-              style={{
-                backgroundColor: "#dbeafe",
-                padding: "15px",
-                borderRadius: "10px",
-              }}
-            >
-              HTML
-            </div>
-
-            <div
-              style={{
-                backgroundColor: "#dbeafe",
-                padding: "15px",
-                borderRadius: "10px",
-              }}
-            >
-              CSS
-            </div>
-
-            <div
-              style={{
-                backgroundColor: "#dbeafe",
-                padding: "15px",
-                borderRadius: "10px",
-              }}
-            >
-              JavaScript
-            </div>
-
-            <div
-              style={{
-                backgroundColor: "#dbeafe",
-                padding: "15px",
-                borderRadius: "10px",
-              }}
-            >
-              React
-            </div>
-
-            <div
-              style={{
-                backgroundColor: "#dbeafe",
-                padding: "15px",
-                borderRadius: "10px",
-              }}
-            >
-              TypeScript
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* PROJECTS PAGE */}
-      {page === "projects" && (
-        <div
-          style={{
-            backgroundColor: "white",
-            marginTop: "30px",
-            padding: "40px",
-            borderRadius: "10px",
-          }}
-        >
-          <h1>Projects</h1>
-
-          <div
-            style={{
-              display: "flex",
-              gap: "20px",
-              marginTop: "25px",
-              flexWrap: "wrap",
-            }}
-          >
-            <div
-              style={{
-                backgroundColor: "#dbeafe",
-                padding: "25px",
-                borderRadius: "10px",
-                width: "250px",
-              }}
-            >
-              <h2>Weather App</h2>
-
-              <p style={{ marginTop: "15px" }}>
-                Built using React and TypeScript.
-                Shows weather information.
-              </p>
-            </div>
-
-            <div
-              style={{
-                backgroundColor: "#dbeafe",
-                padding: "25px",
-                borderRadius: "10px",
-                width: "250px",
-              }}
-            >
-              <h2>Portfolio Website</h2>
-
-              <p style={{ marginTop: "15px" }}>
-                Personal portfolio website with
-                navigation and sections.
-              </p>
-            </div>
-
-            <div
-              style={{
-                backgroundColor: "#dbeafe",
-                padding: "25px",
-                borderRadius: "10px",
-                width: "250px",
-              }}
-            >
-              <h2>Todo App</h2>
-
-              <p style={{ marginTop: "15px" }}>
-                Task management application using
-                React hooks.
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* CONTACT PAGE */}
-      {page === "contact" && (
-        <div
-          style={{
-            backgroundColor: "white",
-            marginTop: "30px",
-            padding: "40px",
-            borderRadius: "10px",
-          }}
-        >
-          <h1>Contact Me</h1>
-
-          <p
-            style={{
-              marginTop: "20px",
-              fontSize: "18px",
-            }}
-          >
-            Email: mounika@example.com
-          </p>
-
-          <p
-            style={{
-              marginTop: "10px",
-              fontSize: "18px",
-            }}
-          >
-            Phone: 9876543210
-          </p>
-
-          <h2 style={{ marginTop: "30px" }}>
-            Send Message
-          </h2>
-
           <input
             type="text"
-            placeholder="Enter your name"
+            placeholder="Search city..."
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
             style={{
-              width: "100%",
-              padding: "12px",
-              marginTop: "15px",
-            }}
-          />
-
-          <input
-            type="email"
-            placeholder="Enter your email"
-            style={{
-              width: "100%",
-              padding: "12px",
-              marginTop: "15px",
-            }}
-          />
-
-          <textarea
-            placeholder="Enter your message"
-            style={{
-              width: "100%",
-              padding: "12px",
-              marginTop: "15px",
-              height: "120px",
+              flex: 1,
+              padding: "14px",
+              borderRadius: "12px",
+              border: "none",
+              outline: "none",
+              fontSize: "16px",
             }}
           />
 
           <button
+            onClick={getWeather}
             style={{
-              marginTop: "20px",
-              padding: "12px 25px",
-              backgroundColor: "green",
-              color: "white",
+              padding: "14px 20px",
+              borderRadius: "12px",
               border: "none",
-              borderRadius: "5px",
+              backgroundColor: "#38bdf8",
+              color: "white",
+              fontSize: "16px",
               cursor: "pointer",
+              fontWeight: "bold",
             }}
           >
-            Send Message
+            Search
           </button>
         </div>
-      )}
+
+        {/* Weather Details */}
+        {weather && (
+          <div
+            style={{
+              marginTop: "35px",
+              textAlign: "center",
+            }}
+          >
+            {/* Icon */}
+            <div
+              style={{
+                fontSize: "80px",
+              }}
+            >
+              {weather.icon}
+            </div>
+
+            {/* City */}
+            <h2
+              style={{
+                fontSize: "35px",
+                marginTop: "10px",
+              }}
+            >
+              {weather.city}
+            </h2>
+
+            <p
+              style={{
+                fontSize: "18px",
+                opacity: 0.8,
+              }}
+            >
+              {weather.country}
+            </p>
+
+            {/* Temperature */}
+            <h1
+              style={{
+                fontSize: "70px",
+                margin: "15px 0",
+              }}
+            >
+              {weather.temperature}
+            </h1>
+
+            {/* Condition */}
+            <h3
+              style={{
+                fontSize: "28px",
+                marginBottom: "25px",
+              }}
+            >
+              {weather.condition}
+            </h3>
+
+            {/* Info Cards */}
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                gap: "15px",
+              }}
+            >
+              {/* Humidity */}
+              <div
+                style={{
+                  flex: 1,
+                  backgroundColor: "rgba(255,255,255,0.2)",
+                  padding: "20px",
+                  borderRadius: "15px",
+                }}
+              >
+                <h4>Humidity</h4>
+
+                <p
+                  style={{
+                    fontSize: "22px",
+                    marginTop: "10px",
+                  }}
+                >
+                  {weather.humidity}
+                </p>
+              </div>
+
+              {/* Wind */}
+              <div
+                style={{
+                  flex: 1,
+                  backgroundColor: "rgba(255,255,255,0.2)",
+                  padding: "20px",
+                  borderRadius: "15px",
+                }}
+              >
+                <h4>Wind</h4>
+
+                <p
+                  style={{
+                    fontSize: "22px",
+                    marginTop: "10px",
+                  }}
+                >
+                  {weather.wind}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
